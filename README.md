@@ -271,20 +271,3 @@ It builds with no errors and no warnings at the default warning level. With `-Wa
 On Windows, build the same way with MinGW and run `recipe_manager.exe`. The program uses no platform-specific headers, so it runs on Windows, Linux and macOS.
 
 At the first screen, log in with `admin` / `admin123` to see the admin menu, or use Sign Up to make an account and pick the `user` role.
-
-## Known limitations
-
-- Nothing is saved. Accounts, recipes and favorites live in the arrays and are gone when the program closes.
-- The capacities are fixed: 100 users, 100 recipes, 100 favorites per user, 10 ingredients per recipe, and no function checks whether a limit has been reached.
-- Passwords are stored and compared as plain text.
-- Sign Up accepts a username that already exists, so two accounts can have the same name and login will always find the first one.
-- A new recipe's id is `recipeCount + 1`. After a delete the count drops, so a new recipe can get an id that another recipe already has. Since favorites store ids, a favorite can then point at the wrong recipe.
-- Add Recipe calls `cin.ignore()` before reading the name, which eats the first character of the name you type. Running it with the name `TestDish` stores `estDish`.
-- After Sign Up and after Login, the newline left over by `cin >>` makes the next menu print `Invalid choice` once before it reads the real choice.
-- Edit Recipe writes every field from a fresh `getline`, so pressing Enter on a field clears it. There is no way to keep the old value without retyping it.
-- Ingredient searches compare strings exactly and are case sensitive, so `tomato` does not match `2 tomatoes` and `Tomato` does not match `tomato`.
-- There is no way to add, edit or delete meals. The calorie report only ever covers the five sample meals.
-- There is no way to remove a recipe from favorites.
-- Only admins can add, edit or delete recipes; a user account has no path to create anything.
-- The main menu is the only way out of the program. Logging out of either menu returns to it.
-- Everything the program prints is in English and there is no option to change that.
